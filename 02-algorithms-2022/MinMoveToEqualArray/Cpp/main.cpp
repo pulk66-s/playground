@@ -47,6 +47,18 @@ int solveBetter(std::vector<int> nums)
     return nums[0] - startMin;
 }
 
+void optimal_solution(std::vector<int> nums)
+{
+    int min = *std::min_element(nums.begin(), nums.end());
+    int size = nums.size();
+    int res = 0;
+
+    for (int i = size - 1; i >= 0; i--) {
+        res += nums[i] - min;
+    }
+    return res;
+}
+
 int main(void)
 {
     // std::cout << solveBetter({1, 2, 3}) << std::endl;
