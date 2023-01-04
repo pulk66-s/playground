@@ -1,14 +1,14 @@
 use gtk::prelude::*;
 use gtk::{ApplicationWindow, Button};
 
-use crate::objects::buttons::create::create_default_button;
+use crate::objects::buttons::create::create_button;
 
-fn kitchen_button_on_click(button: &Button) {
+fn kitchen_button_on_click(_button: &Button) {
     println!("Kitchen button clicked!");
 }
 
 fn setup_kitchen_button(window: &ApplicationWindow) {
-    let kitchen_button = create_default_button();
+    let kitchen_button = create_button("Kitchen");
     kitchen_button.connect_clicked(kitchen_button_on_click);
     window.set_child(Some(&kitchen_button));
 }
