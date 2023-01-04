@@ -1,9 +1,8 @@
 use gtk::prelude::*;
-use gtk::{Application, Notebook, Label};
+use gtk::Application;
 use crate::{
     objects::{
         window::create::create_window,
-        buttons::create::create_button,
         notebook::create::create_notebook,
     },
     app::menus::fridge::setup_fridge_menu,

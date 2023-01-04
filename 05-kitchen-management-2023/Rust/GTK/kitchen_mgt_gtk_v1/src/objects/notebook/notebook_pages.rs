@@ -1,15 +1,15 @@
 use gtk::{Label, Notebook};
 use std::collections::HashMap;
 
-pub struct notebook {
+pub struct MyNotebook {
     pub notebook: Notebook,
     pub pages: Vec<Label>,
     pub pages_names: HashMap<String, usize>
 }
 
-impl notebook {
-    pub fn new() -> notebook {
-        notebook {
+impl MyNotebook {
+    pub fn new() -> MyNotebook {
+        MyNotebook {
             notebook: Notebook::builder().build(),
             pages: Vec::new(),
             pages_names: HashMap::new()

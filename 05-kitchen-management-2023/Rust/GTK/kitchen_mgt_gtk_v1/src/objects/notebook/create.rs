@@ -1,5 +1,5 @@
-use crate::objects::notebook::notebook_pages::notebook;
+use crate::objects::notebook::notebook_pages::MyNotebook;
 
-pub fn create_notebook() -> notebook {
-    notebook::new()
+pub fn create_notebook() -> MyNotebook {
+    MyNotebook::new()
 }
