@@ -9,12 +9,9 @@ fn create_page_content_list() -> Box {
     let content = Box::new(gtk::Orientation::Vertical, 0);
     let mut datas = TableData::new();
 
-    datas.add_str("Product", 0, 0);
-    datas.add_str("Quantity", 0, 1);
-    datas.add_str("Expiration date", 0, 2);
-    datas.add_str("Product", 1, 0);
-    datas.add_nb(1, 1, 1);
-    datas.add_str("2021-01-01", 1, 2);
+    datas.set_columns(vec!["Product".to_string(), "Quantity".to_string(), "Buy date".to_string()]);
+    datas.add_line(vec!["Milk".to_string(), "1".to_string(), "2020-01-01".to_string()]);
+    datas.add_line(vec!["Milk".to_string(), "1".to_string(), "2020-01-01".to_string()]);
 
     content.append(&datas.table);
     return content;
