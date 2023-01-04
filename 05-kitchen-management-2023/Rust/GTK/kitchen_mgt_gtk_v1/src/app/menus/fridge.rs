@@ -6,16 +6,21 @@ use crate::{
         tables::table_data::TableData,
     },
     api::requests::notion::database::get_fridge_food,
+    app::object::food::Food,
 };
 
 fn create_page_content_list() -> Box {
     let content = Box::new(gtk::Orientation::Vertical, 0);
     let mut datas = TableData::new();
 
-    get_fridge_food();
     datas.set_columns(vec!["Product".to_string(), "Quantity".to_string(), "Buy date".to_string()]);
-    datas.add_line(vec!["Milk".to_string(), "1".to_string(), "2020-01-01".to_string()]);
-    datas.add_line(vec!["Milk".to_string(), "1".to_string(), "2020-01-01".to_string()]);
+
+    let food_list = get_fridge_food();
+    for food in food_list {
+        datas.add_line(food.as_array());
+    };
+    // datas.add_line(vec!["Milk".to_string(), "1".to_string(), "2020-01-01".to_string()]);
+    // datas.add_line(vec!["Milk".to_string(), "1".to_string(), "2020-01-01".to_string()]);
 
     content.append(&datas.table);
     return content;

@@ -31,7 +31,7 @@ fn create_notion_db_header(db_id: &str) -> HeaderMap {
     return headers;
 }
 
-fn parse_notion_response(res: &String) -> Vec<String> {
+fn parse_notion_response(res: &String) -> Vec<Food> {
     let json_res = match serde_json::from_str::<serde_json::Value>(res.as_str()) {
         Ok(json) => json["results"].clone(),
         Err(e) => {
@@ -49,17 +49,16 @@ fn parse_notion_response(res: &String) -> Vec<String> {
     };
     for food in json_res_array {
         let food_obj = Food::from_notion_object(food);
-        println!("food_obj: {:?}", food_obj);
+        food_list.push(food_obj);
     }
     return food_list;
 }
 
-pub fn get_fridge_food() -> Vec<String> {
+pub fn get_fridge_food() -> Vec<Food> {
     let id = get_database_id("food");
     let url = create_request_url(id);
     let headers = create_notion_db_header(id);
     let res = requests::post(url.as_str(), "", headers);
     let food_list = parse_notion_response(&res);
-    println!("food_list: {:?}", food_list);
-    return vec![];
+    return food_list;
 }

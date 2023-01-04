@@ -62,4 +62,14 @@ impl Food {
             get_note_from_notion_object(obj),
         )
     }
+
+    pub fn as_array(&self) -> Vec<String> {
+        vec![
+            self.name.clone(),
+            self.quantity.to_string(),
+            self.unite.clone(),
+            self.buy_date.clone(),
+            self.note.clone(),
+        ]
+    }
 }
