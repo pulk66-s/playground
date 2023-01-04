@@ -1,23 +1,15 @@
 use gtk::prelude::*;
-use gtk::{Application, Button};
-
-use crate::objects::{
-    buttons::create::create_default_button,
-    window::create::create_window,
+use gtk::Application;
+use crate::{
+    objects::window::create::create_window,
+    app::main_menu::buttons::setup_menu_buttons
 };
 
-fn button_clicked(button: &Button) {
-    println!("Button clicked!");
-    button.set_label("Clicked!");
-}
-
 fn build_ui(app: &Application) {
-    let button = create_default_button();
-
-    button.connect_clicked(button_clicked);
-
     let window = create_window(app, "Hello World", 300, 300);
-    window.set_child(Some(&button));
+
+    setup_menu_buttons(&window);
+
     window.present();
 }
 
