@@ -1,7 +1,6 @@
 pub mod notion;
 
 use reqwest::header::HeaderMap;
-use std::collections::HashMap;
 
 pub fn get(url: &str) {
     match reqwest::blocking::get(url) {

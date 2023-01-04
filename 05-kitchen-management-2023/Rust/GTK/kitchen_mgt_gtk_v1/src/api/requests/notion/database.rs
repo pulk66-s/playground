@@ -1,9 +1,9 @@
 use std::collections::HashMap;
 use crate::api::requests;
-use crate::api::requests::notion::NOTION_SECRET_KEY;
-use reqwest::header::{HeaderMap, HeaderName, HeaderValue};
-use serde_json::json;
-use crate::app::object::food::Food;
+use crate::{
+    api::requests::notion::create_notion_header,
+    app::object::food::Food,
+};
 
 fn get_database_id(database_name: &str) -> &str {
     let database_ids = HashMap::from([
@@ -15,20 +15,6 @@ fn get_database_id(database_name: &str) -> &str {
 fn create_request_url(database_id: &str) -> String {
     let url = format!("https://api.notion.com/v1/databases/{}/query", database_id);
     return url;
-}
-
-fn create_notion_db_header(db_id: &str) -> HeaderMap {
-    let mut headers = HeaderMap::new();
-
-    let auth_header = HeaderName::from_static("authorization");
-    let auth_value = HeaderValue::from_str(NOTION_SECRET_KEY).unwrap();
-    headers.insert(auth_header, auth_value);
-
-    let notion_version_header = HeaderName::from_static("notion-version");
-    let notion_version_value = HeaderValue::from_str("2022-06-28").unwrap();
-    headers.insert(notion_version_header, notion_version_value);
-
-    return headers;
 }
 
 fn parse_notion_response(res: &String) -> Vec<Food> {
@@ -57,7 +43,7 @@ fn parse_notion_response(res: &String) -> Vec<Food> {
 pub fn get_fridge_food() -> Vec<Food> {
     let id = get_database_id("food");
     let url = create_request_url(id);
-    let headers = create_notion_db_header(id);
+    let headers = create_notion_header();
     let res = requests::post(url.as_str(), "", headers);
     let food_list = parse_notion_response(&res);
     return food_list;

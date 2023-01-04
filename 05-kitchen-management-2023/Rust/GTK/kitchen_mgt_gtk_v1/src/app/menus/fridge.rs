@@ -6,7 +6,6 @@ use crate::{
         tables::table_data::TableData,
     },
     api::requests::notion::database::get_fridge_food,
-    app::object::food::Food,
 };
 
 fn create_page_content_list() -> Box {
