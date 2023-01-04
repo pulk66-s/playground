@@ -1,5 +1,6 @@
 mod objects;
 mod app;
+mod api;
 
 use gtk::prelude::*;
 use app::ui;

@@ -1,14 +1,18 @@
 use gtk::prelude::*;
 use gtk::{Label, Box};
-use crate::objects::{
-    notebook::notebook_pages::MyNotebook,
-    tables::table_data::TableData,
+use crate::{
+    objects::{
+        notebook::notebook_pages::MyNotebook,
+        tables::table_data::TableData,
+    },
+    api::requests::get,
 };
 
 fn create_page_content_list() -> Box {
     let content = Box::new(gtk::Orientation::Vertical, 0);
     let mut datas = TableData::new();
 
+    get("https://httpbin.org/ip");
     datas.set_columns(vec!["Product".to_string(), "Quantity".to_string(), "Buy date".to_string()]);
     datas.add_line(vec!["Milk".to_string(), "1".to_string(), "2020-01-01".to_string()]);
     datas.add_line(vec!["Milk".to_string(), "1".to_string(), "2020-01-01".to_string()]);
