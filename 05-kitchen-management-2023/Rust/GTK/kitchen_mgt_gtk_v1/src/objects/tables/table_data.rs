@@ -15,7 +15,7 @@ impl TableData {
                 .row_homogeneous(true)
                 .build(),
             columns: Vec::new(),
-            last_row: 0,
+            last_row: 1,
         }
     }
 
@@ -31,6 +31,12 @@ impl TableData {
 
     pub fn set_columns(&mut self, columns: Vec<String>) {
         self.columns = columns;
+        let tmp = self.columns.clone();
+        let mut i = 0;
+        for c in &tmp {
+            self.add_str(c, 0, i);
+            i += 1;
+        }
     }
 
     pub fn add_line(&mut self, data: Vec<String>) {
