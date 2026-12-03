@@ -1,0 +1,34 @@
+# Rust
+target/
+**/target/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Secrets / local config
+.env
+.env.*
+qiskit-ibm.json
+
+# Editors / OS / office lock files
+.~lock*
+*~
+*.swp
+.vscode/
+.idea/
+.DS_Store
